@@ -1,0 +1,138 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --text-dark: #343a40;
+    --text-light: #6c757d;
+    --safe-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --white-color: #ffffff;
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.06);
+    --shadow-heavy: 0 10px 30px rgba(41, 51, 61, 0.15);
+}
+* { box-sizing: border-box; }
+html, body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-dark);
+}
+
+/* === Screen Management === */
+.screen {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    padding: 15px;
+    opacity: 0; visibility: hidden; transform: translateY(20px);
+    transition: opacity 0.5s ease, visibility 0s 0.5s, transform 0.5s ease;
+}
+.screen.active {
+    opacity: 1; visibility: visible; transform: translateY(0);
+    transition-delay: 0s;
+}
+
+/* === Content Box Styling (Used for Intro & Success) === */
+.content-box {
+    background: var(--white-color);
+    padding: clamp(25px, 5vw, 50px);
+    border-radius: 20px; box-shadow: var(--shadow-heavy);
+    text-align: center; max-width: 600px;
+    animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.intro-icon { width: 80px; height: 80px; margin-bottom: 10px; }
+.content-box h1 {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    color: var(--primary-color); margin: 0;
+}
+.tagline {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: var(--secondary-color); margin: 10px 0 25px;
+}
+.description {
+    line-height: 1.7; margin-bottom: 30px;
+    font-size: clamp(0.9rem, 2vw, 1rem); color: var(--text-light);
+}
+
+/* === Buttons (Intro & Success) === */
+#start-game-btn, #play-again-btn {
+    background-image: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    color: var(--white-color); border: none; border-radius: 50px;
+    padding: 15px 40px;
+    font-size: clamp(1rem, 2.5vw, 1.2rem); font-weight: 600; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+#start-game-btn:hover, #play-again-btn:hover {
+    transform: translateY(-3px); box-shadow: 0 7px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* === Game Screen Styling === */
+.game-ui-container {
+    width: 100%; max-width: 800px; height: 100%;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 15px;
+}
+#game-header, #score-display { display: flex; align-items: center; }
+#game-header { justify-content: space-between; font-family: 'Nunito', sans-serif; font-weight: 900; }
+#level-display {
+    background: var(--white-color); color: var(--secondary-color);
+    padding: 8px 20px; border-radius: 50px; font-size: 1.2rem;
+    box-shadow: var(--shadow-light);
+}
+#score-display { background: var(--white-color); padding: 8px 20px; border-radius: 50px; font-size: 1.4rem; box-shadow: var(--shadow-light); }
+.star-svg { width: 28px; height: 28px; margin-right: 10px; }
+#progress-container { width: 100%; background-color: rgba(255, 255, 255, 0.7); border-radius: 50px; height: 18px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.06); }
+#progress-bar { width: 0%; height: 100%; background-image: linear-gradient(45deg, #2575fc, #6a11cb); border-radius: 50px; transition: width 0.4s ease-in-out; }
+
+#inbox { width: 100%; flex-grow: 1; min-height: 200px; display: flex; flex-direction: column; background: var(--white-color); border-radius: 12px; box-shadow: var(--shadow-heavy); }
+#email-header { background-color: #e9ecef; padding: 10px 15px; border-radius: 12px 12px 0 0; text-align: center; font-weight: 600; color: var(--text-light); position: relative; border-bottom: 1px solid #dee2e6; flex-shrink: 0; }
+.dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; position: absolute; top: 50%; transform: translateY(-50%); }
+.dot.red { background-color: #ff5f57; left: 15px; } .dot.yellow { background-color: #febc2e; left: 35px; } .dot.green { background-color: #28c840; left: 55px; }
+#email-content { padding: 20px 25px; line-height: 1.8; font-size: clamp(1rem, 2.5vw, 1.1rem); overflow-y: auto; flex-grow: 1; }
+.link { color: #007bff; text-decoration: underline; cursor: pointer; position: relative; }
+.tooltip { visibility: hidden; width: max-content; background-color: #333; color: #fff; text-align: center; border-radius: 6px; padding: 5px 10px; position: absolute; z-index: 1; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; font-size: 0.9em; text-decoration: none; }
+.link:hover .tooltip, .link:focus .tooltip { visibility: visible; opacity: 1; }
+#buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex-shrink: 0; }
+#buttons button { font-family: 'Nunito', sans-serif; font-weight: 900; padding: 18px; border: none; border-radius: 12px; cursor: pointer; font-size: 1.2rem; color: white; transition: transform 0.2s, box-shadow 0.2s; box-shadow: var(--shadow-light); }
+#report-btn { background-color: var(--danger-color); } #open-btn { background-color: var(--safe-color); }
+#buttons button:hover { transform: translateY(-3px); box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15); }
+
+/* === Modal Styling === */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: var(--white-color); padding: 30px; border-radius: 20px; text-align: center; width: 90%; max-width: 450px; animation: zoomIn 0.3s forwards; box-shadow: 0 5px 25px rgba(0,0,0,0.4); }
+.modal-content h2 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2.2rem; margin: 15px 0 10px; }
+#feedback-icon svg { width: 90px; height: 90px; }
+#next-btn { background: var(--primary-color); color: var(--white-color); border: none; border-radius: 8px; padding: 14px 35px; font-size: 1.1em; font-weight: 600; cursor: pointer; margin-top: 15px; transition: background-color 0.2s; }
+#next-btn:hover { background-color: var(--secondary-color); }
+
+/* === Success Screen Specific Styling === */
+.success-icon { width: 100px; height: 100px; }
+#success-points-display strong { color: var(--warning-color); font-size: 1.2em; }
+.stats-container { display: flex; justify-content: center; gap: 20px; margin: 25px 0; }
+.stat-item { background-color: #f8f9fa; padding: 15px 25px; border-radius: 12px; width: 120px; border-top: 4px solid; }
+.stat-item.correct { border-color: var(--safe-color); } .stat-item.wrong { border-color: var(--danger-color); }
+.stat-item h3 { margin: 0 0 5px; font-size: 1rem; color: var(--text-light); }
+.stat-item p { margin: 0; font-size: 2.5rem; font-weight: 900; }
+.stat-item.correct p { color: var(--safe-color); } .stat-item.wrong p { color: var(--danger-color); }
+#success-message { margin-top: 0; }
+
+/* === Mobile & Responsiveness === */
+@media (max-height: 600px) and (orientation: landscape) {
+    .game-ui-container { gap: 10px; }
+    #email-content { padding: 15px; line-height: 1.6; }
+    #buttons button { padding: 12px; font-size: 1rem; }
+}
+
+@media (max-width: 400px) {
+    .content-box h1, .modal-content h2 { font-size: 2rem; }
+    .tagline { font-size: 1.1rem; }
+    #buttons { grid-template-columns: 1fr; }
+}
+
+@keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
